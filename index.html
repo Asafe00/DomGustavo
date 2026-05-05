@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dom Gustavo Pizzaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       VARIÁVEIS E RESET
+    ============================================= */
+    :root {
+      --vermelho:      #C0392B;
+      --vinho:         #7B1818;
+      --vinho-escuro:  #4A0E0E;
+      --dourado:       #C9943A;
+      --dourado-claro: #E8B96A;
+      --creme:         #F5ECD9;
+      --creme-claro:   #FAF5EC;
+      --cinza-quente:  #2C2218;
+      --cinza-medio:   #6B5744;
+      --branco:        #FFFFFF;
+
+      --sombra-card:   0 4px 24px rgba(74, 14, 14, 0.12);
+      --sombra-hover:  0 12px 40px rgba(74, 14, 14, 0.22);
+      --borda-radius:  14px;
+      --transicao:     0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: var(--creme-claro);
+      color: var(--cinza-quente);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       ANIMAÇÕES DE ENTRADA
+    ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes scaleBadge {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* =============================================
+       HEADER
+    ============================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--vinho-escuro) 0%, var(--vinho) 60%, #9B2020 100%);
+      box-shadow: 0 2px 32px rgba(74,14,14,0.35);
+      animation: fadeIn 0.6s ease both;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--dourado);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 2px 12px rgba(201,148,58,0.45);
+      flex-shrink: 0;
+      transition: transform var(--transicao);
+    }
+
+    .logo:hover .logo-icon { transform: rotate(-8deg) scale(1.07); }
+
+    .logo-text-wrap { display: flex; flex-direction: column; line-height: 1; }
+
+    .logo-dom {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--dourado-claro);
+    }
+
+    .logo-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--branco);
+      letter-spacing: 1px;
+    }
+
+    .logo-sub {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--dourado-claro);
+      margin-top: 1px;
+    }
+
+    /* Navegação */
+    nav { display: flex; align-items: center; gap: 6px; }
+
+    nav a {
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all var(--transicao);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 14px;
+      right: 14px;
+      height: 1px;
+      background: var(--dourado);
+      transform: scaleX(0);
+      transition: transform var(--transicao);
+    }
+
+    nav a:hover { color: var(--branco); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    /* Botão carrinho no header */
+    .header-cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--dourado);
+      color: var(--vinho-escuro);
+      border: none;
+      border-radius: 30px;
+      padding: 9px 18px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all var(--transicao);
+      text-decoration: none;
+      box-shadow: 0 2px 12px rgba(201,148,58,0.35);
+    }
+
+    .header-cart-btn:hover {
+      background: var(--dourado-claro);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(201,148,58,0.5);
+    }
+
+    .cart-count {
+      background: var(--vinho-escuro);
+      color: var(--branco);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* =============================================
+       HERO BANNER
+    ============================================= */
+    .hero {
+      background: linear-gradient(135deg, var(--vinho-escuro) 0%, var(--vinho) 50%, var(--vermelho) 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 60px 24px 52px;
+      text-align: center;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(201,148,58,0.12) 0%, transparent 60%),
+        radial-gradient(circle at 80% 30%, rgba(255,100,50,0.08) 0%, transparent 50%);
+    }
+
+    /* Decoração geométrica sutil */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,148,58,0.15);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,148,58,0.18);
+      border: 1px solid rgba(201,148,58,0.4);
+      color: var(--dourado-claro);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 30px;
+      margin-bottom: 22px;
+      animation: scaleBadge 3s ease-in-out infinite;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(36px, 6vw, 64px);
+      color: var(--branco);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--dourado-claro);
+      font-weight: 400;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--dourado);
+      color: var(--vinho-escuro);
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all var(--transicao);
+      box-shadow: 0 4px 20px rgba(201,148,58,0.4);
+      background-size: 200% auto;
+      background-image: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-claro) 50%, var(--dourado) 100%);
+    }
+
+    .hero-cta:hover {
+      background-position: right center;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(201,148,58,0.5);
+    }
+
+    /* Info chips */
+    .hero-chips {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.65);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dourado);
+      flex-shrink: 0;
+    }
+
+    /* =============================================
+       LAYOUT PRINCIPAL (CONTEÚDO + CARRINHO)
+    ============================================= */
+    .main-layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* =============================================
+       CATEGORIAS (TAB FILTER)
+    ============================================= */
+    .category-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transicao);
+      border: 1.5px solid transparent;
+    }
+
+    .tab-default {
+      background: var(--branco);
+      color: var(--cinza-medio);
+      border-color: rgba(107,87,68,0.15);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .tab-default:hover {
+      border-color: var(--dourado);
+      color: var(--vinho);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(201,148,58,0.2);
+    }
+
+    .tab-active {
+      background: linear-gradient(135deg, var(--vinho) 0%, var(--vermelho) 100%);
+      color: var(--branco);
+      box-shadow: 0 4px 16px rgba(123,24,24,0.35);
+    }
+
+    .tab-icon { font-size: 16px; }
+
+    /* =============================================
+       SEÇÃO DE CATEGORIA
+    ============================================= */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(123,24,24,0.2), transparent);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 28px;
+      color: var(--vinho);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .section-title span { font-size: 22px; }
+
+    /* =============================================
+       GRADE DE PIZZAS
+    ============================================= */
+    .pizza-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    /* =============================================
+       CARD DE PIZZA
+    ============================================= */
+    .pizza-card {
+      background: var(--branco);
+      border-radius: var(--borda-radius);
+      overflow: hidden;
+      box-shadow: var(--sombra-card);
+      transition: all var(--transicao);
+      display: flex;
+      flex-direction: column;
+      animation: fadeUp 0.5s ease both;
+      position: relative;
+    }
+
+    .pizza-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sombra-hover);
+    }
+
+    /* Thumbnail ilustrativo */
+    .card-thumb {
+      height: 130px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      flex-shrink: 0;
+    }
+
+    /* Gradientes diferentes por categoria */
+    .card-thumb-doce {
+      background: linear-gradient(135deg, #3D1515 0%, #7B2020 50%, #C0392B 100%);
+    }
+
+    .card-thumb-tradicional {
+      background: linear-gradient(135deg, #2C1A08 0%, #6B3A1A 50%, #9B5A20 100%);
+    }
+
+    .card-thumb-especial {
+      background: linear-gradient(135deg, #1A1008 0%, #4A2C0A 50%, #8B5A18 100%);
+    }
+
+    /* Overlay decorativo no thumb */
+    .card-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.08) 0%, transparent 60%);
+    }
+
+    .card-thumb-emoji {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+      transition: transform var(--transicao);
+    }
+
+    .pizza-card:hover .card-thumb-emoji { transform: scale(1.1) rotate(-5deg); }
+
+    /* Badge especial */
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--dourado);
+      color: var(--vinho-escuro);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+    /* Corpo do card */
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--cinza-quente);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    /* Tabela de tamanhos */
+    .sizes-table {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .size-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--creme-claro);
+      transition: background var(--transicao);
+      cursor: pointer;
+    }
+
+    .size-row:hover { background: rgba(201,148,58,0.12); }
+
+    .size-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--cinza-medio);
+      letter-spacing: 0.5px;
+    }
+
+    .size-cm {
+      font-size: 10px;
+      color: rgba(107,87,68,0.6);
+      margin-left: 4px;
+    }
+
+    .size-price {
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--vinho);
+    }
+
+    /* Botão adicionar */
+    .btn-add {
+      width: 100%;
+      background: linear-gradient(135deg, var(--vermelho) 0%, var(--vinho) 100%);
+      color: var(--branco);
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transicao);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-add:hover {
+      background: linear-gradient(135deg, var(--vinho) 0%, var(--vinho-escuro) 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(123,24,24,0.35);
+    }
+
+    /* =============================================
+       CARRINHO
+    ============================================= */
+    .cart-panel {
+      background: var(--branco);
+      border-radius: 18px;
+      box-shadow: var(--sombra-hover);
+      position: sticky;
+      top: 90px;
+      overflow: hidden;
+      animation: slideInRight 0.7s 0.2s ease both;
+    }
+
+    .cart-header {
+      background: linear-gradient(135deg, var(--vinho-escuro) 0%, var(--vinho) 100%);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--branco);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-qty-badge {
+      background: var(--dourado);
+      color: var(--vinho-escuro);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* Itens do carrinho */
+    .cart-items {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 200px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--creme-claro);
+      transition: background var(--transicao);
+    }
+
+    .cart-item:hover { background: rgba(201,148,58,0.08); }
+
+    .cart-item-emoji { font-size: 26px; flex-shrink: 0; }
+
+    .cart-item-info { flex: 1; min-width: 0; }
+
+    .cart-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--cinza-quente);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-detail {
+      font-size: 11px;
+      color: var(--cinza-medio);
+      margin-top: 2px;
+    }
+
+    .cart-item-price {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--vinho);
+      flex-shrink: 0;
+    }
+
+    .cart-item-remove {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(192,57,43,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--vermelho);
+      flex-shrink: 0;
+      transition: background var(--transicao);
+    }
+
+    .cart-item-remove:hover { background: rgba(192,57,43,0.2); }
+
+    /* Estado vazio do carrinho */
+    .cart-empty {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--cinza-medio);
+      display: none; /* escondido quando há itens */
+    }
+
+    .cart-empty-icon { font-size: 36px; margin-bottom: 10px; opacity: 0.5; }
+
+    .cart-empty p { font-size: 13px; font-weight: 300; }
+
+    /* Divisor */
+    .cart-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(107,87,68,0.15), transparent);
+      margin: 0 22px;
+    }
+
+    /* Resumo */
+    .cart-summary {
+      padding: 16px 22px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--cinza-medio);
+      margin-bottom: 8px;
+    }
+
+    .summary-row.total {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--cinza-quente);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px solid rgba(107,87,68,0.12);
+    }
+
+    .summary-row.total .val { color: var(--vinho); }
+
+    /* Promoção frete */
+    .frete-promo {
+      background: linear-gradient(135deg, rgba(201,148,58,0.12) 0%, rgba(201,148,58,0.06) 100%);
+      border: 1px solid rgba(201,148,58,0.3);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--dourado);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Botão finalizar */
+    .btn-checkout {
+      width: 100%;
+      background: linear-gradient(135deg, var(--dourado) 0%, #B8831F 100%);
+      color: var(--vinho-escuro);
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transicao);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(201,148,58,0.35);
+    }
+
+    .btn-checkout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,148,58,0.5);
+    }
+
+    /* Entrega info */
+    .delivery-info {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .delivery-chip {
+      font-size: 11px;
+      color: var(--cinza-medio);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--vinho-escuro);
+      padding: 40px 24px 30px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--branco);
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dourado);
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color var(--transicao);
+    }
+
+    .footer-links a:hover { color: var(--dourado-claro); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* =============================================
+       RESPONSIVIDADE
+    ============================================= */
+    @media (max-width: 900px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        padding: 28px 16px 60px;
+      }
+
+      .cart-panel {
+        position: static;
+        order: -1; /* Carrinho aparece no topo no mobile */
+      }
+
+      .pizza-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 14px;
+      }
+
+      .cart-items { min-height: auto; }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner { height: 64px; padding: 0 16px; }
+
+      nav { display: none; } /* esconde nav no mobile (seria substituído por menu hamburguer) */
+
+      .logo-name { font-size: 16px; }
+
+      .hero { padding: 40px 16px 36px; }
+
+      .hero h1 { font-size: 30px; }
+
+      .pizza-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .card-thumb { height: 100px; font-size: 40px; }
+
+      .section-title { font-size: 22px; }
+
+      .hero-chips { gap: 12px; }
+
+      .chip { font-size: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .pizza-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       ATRASO NAS ANIMAÇÕES DOS CARDS
+    ============================================= */
+    .pizza-card:nth-child(1)  { animation-delay: 0.05s; }
+    .pizza-card:nth-child(2)  { animation-delay: 0.10s; }
+    .pizza-card:nth-child(3)  { animation-delay: 0.15s; }
+    .pizza-card:nth-child(4)  { animation-delay: 0.20s; }
+    .pizza-card:nth-child(5)  { animation-delay: 0.25s; }
+    .pizza-card:nth-child(6)  { animation-delay: 0.30s; }
+    .pizza-card:nth-child(7)  { animation-delay: 0.35s; }
+    .pizza-card:nth-child(8)  { animation-delay: 0.40s; }
+    .pizza-card:nth-child(9)  { animation-delay: 0.45s; }
+    .pizza-card:nth-child(10) { animation-delay: 0.50s; }
+    .pizza-card:nth-child(11) { animation-delay: 0.55s; }
+    .pizza-card:nth-child(12) { animation-delay: 0.60s; }
+
+    /* Scroll suave */
+    :target { scroll-margin-top: 90px; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       HEADER
+  ============================================= -->
+  <header>
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="#" class="logo">
+        <div class="logo-icon">🍕</div>
+        <div class="logo-text-wrap">
+          <span class="logo-dom">Dom</span>
+          <span class="logo-name">Gustavo</span>
+          <span class="logo-sub">Pizzaria</span>
+        </div>
+      </a>
+
+      <!-- Navegação -->
+      <nav>
+        <a href="#doces">Doces</a>
+        <a href="#tradicionais">Tradicionais</a>
+        <a href="#especiais">Especiais</a>
+        <a href="#pedido">Sobre</a>
+      </nav>
+
+      <!-- Carrinho -->
+      <a href="#carrinho" class="header-cart-btn">
+        🛒 Carrinho
+        <span class="cart-count">3</span>
+      </a>
+
+    </div>
+  </header>
+
+
+  <!-- ============================================
+       HERO
+  ============================================= -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        ✨ &nbsp; Pizzas artesanais com ingredientes selecionados
+      </div>
+      <h1>A melhor pizza<br>de <em>Maringá</em></h1>
+      <p>Massa longa fermentada, molho de tomate italiano e ingredientes frescos. Uma experiência gastronômica única, direto à sua porta.</p>
+      <a href="#tradicionais" class="hero-cta">
+        🍕 &nbsp; Ver cardápio completo
+      </a>
+      <div class="hero-chips">
+        <div class="chip"><div class="chip-dot"></div> Entrega 30–50 min</div>
+        <div class="chip"><div class="chip-dot"></div> Frete grátis acima de R$80</div>
+        <div class="chip"><div class="chip-dot"></div> Aberto todos os dias</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       CONTEÚDO PRINCIPAL + CARRINHO
+  ============================================= -->
+  <div class="main-layout">
+
+    <!-- ============ COLUNA ESQUERDA: CARDÁPIO ============ -->
+    <div class="cardapio">
+
+      <!-- TABS DE CATEGORIA -->
+      <div class="category-tabs">
+        <a href="#doces" class="tab tab-active">
+          <span class="tab-icon">🍫</span> Pizzas Doces
+        </a>
+        <a href="#tradicionais" class="tab tab-default">
+          <span class="tab-icon">🍕</span> Tradicionais
+        </a>
+        <a href="#especiais" class="tab tab-default">
+          <span class="tab-icon">👑</span> Especiais
+        </a>
+      </div>
+
+
+      <!-- ── PIZZAS DOCES ── -->
+      <section id="doces">
+        <div class="section-header">
+          <h2 class="section-title"><span>🍫</span> Pizzas Doces</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="pizza-grid">
+
+          <!-- Brigadeiro -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-doce">
+              <span class="card-thumb-emoji">🍫</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Brigadeiro</div>
+              <div class="sizes-table">
+                <div class="size-row">
+                  <span class="size-label">Pequena <span class="size-cm">25cm</span></span>
+                  <span class="size-price">R$ 34,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Média <span class="size-cm">30cm</span></span>
+                  <span class="size-price">R$ 44,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Grande <span class="size-cm">35cm</span></span>
+                  <span class="size-price">R$ 54,99</span>
+                </div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Beijinho -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-doce">
+              <span class="card-thumb-emoji">🥥</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Beijinho</div>
+              <div class="sizes-table">
+                <div class="size-row">
+                  <span class="size-label">Pequena <span class="size-cm">25cm</span></span>
+                  <span class="size-price">R$ 34,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Média <span class="size-cm">30cm</span></span>
+                  <span class="size-price">R$ 44,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Grande <span class="size-cm">35cm</span></span>
+                  <span class="size-price">R$ 54,99</span>
+                </div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Confete -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-doce">
+              <span class="card-thumb-emoji">🎉</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Confete</div>
+              <div class="sizes-table">
+                <div class="size-row">
+                  <span class="size-label">Pequena <span class="size-cm">25cm</span></span>
+                  <span class="size-price">R$ 34,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Média <span class="size-cm">30cm</span></span>
+                  <span class="size-price">R$ 44,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Grande <span class="size-cm">35cm</span></span>
+                  <span class="size-price">R$ 54,99</span>
+                </div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Charge -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-doce">
+              <span class="card-thumb-emoji">⚡</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Charge</div>
+              <div class="sizes-table">
+                <div class="size-row">
+                  <span class="size-label">Pequena <span class="size-cm">25cm</span></span>
+                  <span class="size-price">R$ 34,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Média <span class="size-cm">30cm</span></span>
+                  <span class="size-price">R$ 44,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Grande <span class="size-cm">35cm</span></span>
+                  <span class="size-price">R$ 54,99</span>
+                </div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Dois Amores -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-doce">
+              <span class="card-thumb-emoji">❤️</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Dois Amores</div>
+              <div class="sizes-table">
+                <div class="size-row">
+                  <span class="size-label">Pequena <span class="size-cm">25cm</span></span>
+                  <span class="size-price">R$ 34,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Média <span class="size-cm">30cm</span></span>
+                  <span class="size-price">R$ 44,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Grande <span class="size-cm">35cm</span></span>
+                  <span class="size-price">R$ 54,99</span>
+                </div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Sensação -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-doce">
+              <span class="card-thumb-emoji">🍓</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Sensação</div>
+              <div class="sizes-table">
+                <div class="size-row">
+                  <span class="size-label">Pequena <span class="size-cm">25cm</span></span>
+                  <span class="size-price">R$ 34,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Média <span class="size-cm">30cm</span></span>
+                  <span class="size-price">R$ 44,90</span>
+                </div>
+                <div class="size-row">
+                  <span class="size-label">Grande <span class="size-cm">35cm</span></span>
+                  <span class="size-price">R$ 54,99</span>
+                </div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+        </div><!-- /pizza-grid doces -->
+      </section>
+
+
+      <!-- ── PIZZAS TRADICIONAIS ── -->
+      <section id="tradicionais">
+        <div class="section-header">
+          <h2 class="section-title"><span>🍕</span> Pizzas Tradicionais</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="pizza-grid">
+
+          <!-- Alho Dourado -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🧄</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Alho Dourado</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Bacon Supremo -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🥓</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Bacon Supremo</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Bauru -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🧀</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Bauru</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Calabresa Artesanal -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🌶️</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Calabresa Artesanal</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Calabresa Clássica -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🍖</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Calabresa Clássica</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Calabresa Cremosa -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🫕</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Calabresa Cremosa</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Clássico da Casa -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🏠</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Clássico da Casa</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Criação do Chef -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">👨‍🍳</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Criação do Chef</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Dupla de Queijos -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🧀</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Dupla de Queijos</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Frango com Cheddar -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🍗</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Frango com Cheddar</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Frango Cremoso -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🫙</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Frango Cremoso</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Frango Crocante Especial -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🍳</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Frango Crocante Especial</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Frango Duplo -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🐔</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Frango Duplo</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Lombo do Chef -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🥩</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Lombo do Chef</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Marguerita -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🌿</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Marguerita</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Milho com Bacon -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🌽</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Milho com Bacon</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Mussarela Real -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🫧</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Mussarela Real</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Palmito -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🌴</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Palmito</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Picante Especial -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🔥</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Picante Especial</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Portuguesa -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🫒</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Portuguesa</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Sabor da Roça -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🌾</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Sabor da Roça</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Atum Sólido -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-tradicional">
+              <span class="card-thumb-emoji">🐟</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Atum Sólido</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 34,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 44,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 54,99</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+        </div><!-- /pizza-grid tradicionais -->
+      </section>
+
+
+      <!-- ── PIZZAS ESPECIAIS ── -->
+      <section id="especiais">
+        <div class="section-header">
+          <h2 class="section-title"><span>👑</span> Pizzas Especiais</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="pizza-grid">
+
+          <!-- Brasa Dourada -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">🪙</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Brasa Dourada</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Blend 5 Queijos -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">🏆</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Blend 5 Queijos</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Dom Agridoce -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">🍍</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Dom Agridoce</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Dom Magnata -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">💎</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Dom Magnata</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Dom Turbinada -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">⚡</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Dom Turbinada</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Dom Romanesca -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">🌹</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Dom Romanesca</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Inspiração do Chef -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">💡</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Inspiração do Chef</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Lombo Tropical -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">🌴</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Lombo Tropical</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Quarteto de Queijos -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">🎼</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Quarteto de Queijos</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Sabor Lusitano -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">🏺</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Sabor Lusitano</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Strogonoff da Casa -->
+          <div class="pizza-card">
+            <div class="card-thumb card-thumb-especial">
+              <span class="card-thumb-emoji">🥘</span>
+              <span class="card-badge">Especial</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">Strogonoff da Casa</div>
+              <div class="sizes-table">
+                <div class="size-row"><span class="size-label">Pequena <span class="size-cm">25cm</span></span><span class="size-price">R$ 42,90</span></div>
+                <div class="size-row"><span class="size-label">Média <span class="size-cm">30cm</span></span><span class="size-price">R$ 52,90</span></div>
+                <div class="size-row"><span class="size-label">Grande <span class="size-cm">35cm</span></span><span class="size-price">R$ 62,90</span></div>
+              </div>
+              <button class="btn-add">＋ Adicionar</button>
+            </div>
+          </div>
+
+        </div><!-- /pizza-grid especiais -->
+      </section>
+
+    </div><!-- /cardapio -->
+
+
+    <!-- ============ COLUNA DIREITA: CARRINHO ============ -->
+    <aside id="carrinho" class="cart-panel">
+
+      <div class="cart-header">
+        <div class="cart-title">
+          🛒 Seu pedido
+        </div>
+        <span class="cart-qty-badge">3 itens</span>
+      </div>
+
+      <!-- Itens (exemplo visual) -->
+      <div class="cart-items">
+
+        <div class="cart-item">
+          <span class="cart-item-emoji">🍫</span>
+          <div class="cart-item-info">
+            <div class="cart-item-name">Brigadeiro</div>
+            <div class="cart-item-detail">Grande · 35cm</div>
+          </div>
+          <span class="cart-item-price">R$ 54,99</span>
+          <div class="cart-item-remove">✕</div>
+        </div>
+
+        <div class="cart-item">
+          <span class="cart-item-emoji">🥩</span>
+          <div class="cart-item-info">
+            <div class="cart-item-name">Lombo do Chef</div>
+            <div class="cart-item-detail">Média · 30cm</div>
+          </div>
+          <span class="cart-item-price">R$ 44,90</span>
+          <div class="cart-item-remove">✕</div>
+        </div>
+
+        <div class="cart-item">
+          <span class="cart-item-emoji">💎</span>
+          <div class="cart-item-info">
+            <div class="cart-item-name">Dom Magnata</div>
+            <div class="cart-item-detail">Grande · 35cm</div>
+          </div>
+          <span class="cart-item-price">R$ 62,90</span>
+          <div class="cart-item-remove">✕</div>
+        </div>
+
+      </div>
+
+      <div class="cart-divider"></div>
+
+      <!-- Resumo financeiro -->
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>R$ 162,79</span>
+        </div>
+        <div class="summary-row">
+          <span>Taxa de entrega</span>
+          <span style="color: #2E7D32; font-weight: 600;">Grátis</span>
+        </div>
+
+        <div class="frete-promo">
+          🎉 Frete grátis! Pedido acima de R$ 80,00
+        </div>
+
+        <div class="summary-row total">
+          <span>Total</span>
+          <span class="val">R$ 162,79</span>
+        </div>
+
+        <button class="btn-checkout">
+          Finalizar pedido →
+        </button>
+
+        <div class="delivery-info">
+          <div class="delivery-chip">⏱ 30–50 min</div>
+          <div class="delivery-chip">📍 Delivery</div>
+          <div class="delivery-chip">💳 Pix / Cartão</div>
+        </div>
+
+      </div>
+    </aside><!-- /cart-panel -->
+
+  </div><!-- /main-layout -->
+
+
+  <!-- ============================================
+       FOOTER
+  ============================================= -->
+  <footer>
+    <div class="footer-logo">Dom Gustavo Pizzaria</div>
+    <div class="footer-tagline">Arte e sabor em cada fatia</div>
+    <div class="footer-links">
+      <a href="#">Sobre nós</a>
+      <a href="#">Contato</a>
+      <a href="#">Avaliações</a>
+      <a href="#">Política de privacidade</a>
+      <a href="#">Instagram</a>
+    </div>
+    <div class="footer-copy">© 2025 Dom Gustavo Pizzaria · Todos os direitos reservados · Maringá, PR</div>
+  </footer>
+
+</body>
+</html>
